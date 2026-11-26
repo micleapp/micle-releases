@@ -172,3 +172,9 @@ details.langs{background:none;border:0;padding:0;margin:0}
 details.langs summary{font-weight:400}
 html{background:var(--bg)}
 .nw{display:inline-block}
+
+/* 目的別ガイドの一覧 */
+.kwlist{list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 18px}
+.kwlist li{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.18)}
+.kwlist a{display:flex;align-items:center;gap:6px;font-weight:600;text-decoration:none}
+.kwlist span{font-size:.88em;opacity:.75}
