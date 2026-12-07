@@ -172,7 +172,7 @@ details.langs{background:none;border:0;padding:0;margin:0}
 details.langs summary{font-weight:400}
 html{background:var(--bg)}
 .nw{display:inline-block}
-
+.buys{display:flex;flex-direction:column;gap:8px}.buys .btn{justify-content:space-between;padding:10px 18px}.buys .btn small{opacity:.8;font-weight:500}.buys .btn s{opacity:.6;margin-right:4px}
 /* 目的別ガイドの一覧 */
 .kwlist{list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 18px}
 .kwlist li{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.18)}

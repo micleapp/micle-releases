@@ -19,7 +19,7 @@
 (function () {
   // メールのリンク（確認・パスワードの決め直し）から開いた時の画面。必要な物はアドレスの # の後ろに入っている
   const v = document.getElementById('view');
-  const cfg = (window.MICLE && MICLE.supabase) || {};
+  const cfg = (typeof MICLE !== 'undefined' && MICLE.supabase) || {};
   const h = new URLSearchParams(location.hash.slice(1));
   const err = h.get('error_description');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));

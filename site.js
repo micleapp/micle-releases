@@ -1,11 +1,13 @@
 // Micle 公式サイト 共通（ダウンロードのリンク・バージョン・容量・応援の方法・英語⇔日本語の切り替え）
 const MICLE = {
-  version: '3.37.0',
+  version: '3.42.0',
   sizeMB: 83,          // Micle.exe の大きさ（MB）
   download: 'https://github.com/micleapp/micle-releases/releases/latest/download/Micle.exe',
-  buy: '',
-  supabase: {url: '', anon: ''},
-  releaseStart: '',   // 正式リリースの日（例 '2026-11-28'）。入れるとその日から1か月リリース記念セール（Sales.cs と同じ）   // アカウント（Supabase のプロジェクトの URL と anon キー。公開してよい鍵）             // Lemon Squeezy の購入ページ（できたら入れる。空の間は「準備中」）
+  // 購入（v3.40.0〜 Stripe）：true にすると「プロ版を買う」が Supabase の関数 checkout を開く（Stripe の支払いページへ移る）。
+  // Stripe の本番の準備ができるまでは false（「準備中」と出す）
+  shop: false,
+  supabase: {url: 'https://gonwgacsuilejwvqyvlq.supabase.co', anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvbndnYWNzdWlsZWp3dnF5dmxxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDg1OTEsImV4cCI6MjEwOTk4NDU5MX0.49CQ-vIUnY4-VavTuIkhHbDlQSz_ejKc6N1s0IjDn-g'},
+  releaseStart: '',   // 正式リリースの日（例 '2026-11-28'）。入れるとその日から1か月リリース記念セール（Sales.cs と同じ）   // アカウント（Supabase のプロジェクトの URL と anon キー。公開してよい鍵）
   contact: 'https://docs.google.com/forms/d/e/1FAIpQLSfHNVmtSDxUMFfSJxF3mRXcln_wpAh4bhPPAPuHX0YEeMHXQA/viewform',
   mail: 'micleapp@gmail.com',
   // クリエイターを応援する方法（できたら足す。例：{name: 'Ko-fi', url: 'https://ko-fi.com/…'}）。空の間は「準備中」
@@ -20,7 +22,8 @@ const MICLE = {
   $$('[data-ver]').forEach(x => x.textContent = MICLE.version);
   $$('[data-size]').forEach(x => x.textContent = MICLE.sizeMB);
   $$('[data-buy]').forEach(a => {
-    if (MICLE.buy) a.href = MICLE.buy;
+    const lang = (document.documentElement.lang || '').toLowerCase();
+    if (MICLE.shop && MICLE.supabase.url) a.href = MICLE.supabase.url.replace(/\/$/, '') + '/functions/v1/checkout?plan=' + (a.dataset.buy || 'life') + '&lang=' + encodeURIComponent(lang);
     else { a.classList.add('off'); a.removeAttribute('href'); a.querySelectorAll('[data-soon]').forEach(s => s.hidden = false); }
   });
   // セール（アプリの Sales.cs と同じ決まり。日本時間。永久ライセンスだけ安くなる）
@@ -42,7 +45,10 @@ const MICLE = {
       sb.textContent = sb.dataset.fmt.replace('{name}', names[s[0]] || '').replace('{pct}', s[3]).replace('{end}', s[4]);
       sb.hidden = false;
       const life = document.querySelector('[data-life]');
-      if (life) { const p = Math.round(9800 * (100 - s[3]) / 1000) * 10; life.innerHTML = '<s>¥9,800</s>¥' + p.toLocaleString('en-US') + ' ' + life.querySelector('small').outerHTML; }
+      const p = Math.round(9800 * (100 - s[3]) / 1000) * 10;
+      if (life) life.innerHTML = '<s>¥9,800</s>¥' + p.toLocaleString('en-US') + ' ' + life.querySelector('small').outerHTML;
+      const lb = document.querySelector('[data-life-btn]');
+      if (lb) lb.innerHTML = '<s>¥9,800</s> ¥' + p.toLocaleString('en-US') + ' ' + lb.querySelector('small').outerHTML;
     }
   }
   const box = document.querySelector('[data-donate] .ways');
