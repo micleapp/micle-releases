@@ -178,3 +178,6 @@ html{background:var(--bg)}
 .kwlist li{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.18)}
 .kwlist a{display:flex;align-items:center;gap:6px;font-weight:600;text-decoration:none}
 .kwlist span{font-size:.88em;opacity:.75}
+
+footer .works-more{flex-basis:100%;margin:4px 0 0;font-size:12px}
+footer .works-more a{text-decoration:underline}
