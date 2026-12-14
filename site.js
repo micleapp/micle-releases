@@ -1,6 +1,6 @@
 // Micle 公式サイト 共通（ダウンロードのリンク・バージョン・容量・応援の方法・英語⇔日本語の切り替え）
 const MICLE = {
-  version: '3.44.0',
+  version: '3.44.1',
   sizeMB: 83,          // Micle.exe の大きさ（MB）
   download: 'https://github.com/micleapp/micle-releases/releases/latest/download/Micle.exe',
   // 購入（v3.40.0〜 Stripe）：true にすると「プロ版を買う」が Supabase の関数 checkout を開く（Stripe の支払いページへ移る）。
